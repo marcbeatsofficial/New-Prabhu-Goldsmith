@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Prabhu Goldsmith | Timeless Elegance</title>
+    <meta name="description" content="Discover handcrafted gold and silver jewellery at New Prabhu Goldsmith.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <a href="#home" class="logo">
+        <span class="logo-mark">NP</span>
+        <span><strong>NEW PRABHU</strong><small>GOLDSMITH</small></span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#custom">Custom Jewellery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+        <button id="accountBtn" class="text-btn">Sign in</button>
+        <button id="cartBtn" class="cart-button">
+            Enquiry Bag <span id="cartCount">0</span>
+        </button>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">CRAFTED WITH TRUST</span>
+        <h1>Jewellery that<br>tells your story.</h1>
+        <p>Discover timeless gold and silver creations, thoughtfully crafted to celebrate life's most precious moments.</p>
+        <a href="#collections" class="primary-btn">Explore Collections</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1601121141461-920cb1993441?auto=format&fit=crop&w=1200&q=85" alt="Gold jewellery">
+    </div>
+</section>
+
+<section class="intro">
+    <span class="eyebrow">NEW PRABHU GOLDSMITH</span>
+    <h2>Timeless Elegance,<br>Crafted with Trust.</h2>
+    <p>From everyday elegance to unforgettable occasions, discover jewellery made with care, precision and craftsmanship.</p>
+</section>
+
+<section class="collections section" id="collections">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">EXPLORE OUR COLLECTIONS</span>
+            <h2>Find your forever piece.</h2>
+        </div>
+        <p>Every piece has a story. Find yours.</p>
+    </div>
+
+    <div class="category-grid">
+        <a href="#products" class="category-card" data-category="Gold">
+            <img src="https://images.unsplash.com/photo-1601121141461-920cb1993441?auto=format&fit=crop&w=1000&q=85" alt="Gold jewellery">
+            <div><h3>Gold Jewellery</h3><span>Explore collection →</span></div>
+        </a>
+
+        <a href="#products" class="category-card" data-category="Silver">
+            <img src="https://images.unsplash.com/photo-1558554745-e862ef8538bd?auto=format&fit=crop&w=1000&q=85" alt="Silver jewellery">
+            <div><h3>Silver Jewellery</h3><span>Explore collection →</span></div>
+        </a>
+
+        <a href="#custom" class="category-card">
+            <img src="https://images.unsplash.com/photo-1611107683227-e9060eccd846?auto=format&fit=crop&w=1000&q=85" alt="Custom jewellery">
+            <div><h3>Custom Creations</h3><span>Create something unique →</span></div>
+        </a>
+    </div>
+</section>
+
+<section class="products-section section" id="products">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">HANDPICKED FOR YOU</span>
+            <h2>Our collections.</h2>
+        </div>
+    </div>
+
+    <div class="filters">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Gold">Gold</button>
+        <button class="filter" data-filter="Silver">Silver</button>
+    </div>
+
+    <div id="productGrid" class="product-grid">
+        <p class="loading">Loading our collection...</p>
+    </div>
+
+    <p class="catalogue-note">
+        Catalogue photographs are for reference. Final designs, availability and pricing are confirmed by the shop.
+    </p>
+</section>
+
+<section class="craftsmanship">
+    <div class="craft-image">
+        <img src="https://images.unsplash.com/photo-1705326454933-9685fc6888e1?auto=format&fit=crop&w=1100&q=85" alt="Jewellery craftsmanship">
+    </div>
+
+    <div class="craft-content">
+        <span class="eyebrow">MADE WITH PRECISION</span>
+        <h2>Where tradition meets timeless design.</h2>
+        <p>We believe every piece of jewellery deserves attention to detail. Our commitment to craftsmanship brings beauty, quality and trust together.</p>
+        <a href="#contact" class="primary-btn">Get in Touch</a>
+    </div>
+</section>
+
+<section class="custom-section section" id="custom">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">MADE JUST FOR YOU</span>
+            <h2>Your vision. Our craftsmanship.</h2>
+        </div>
+    </div>
+
+    <p class="section-description">
+        Have a design in mind? Share your reference image and requirements.
+        We'll get in touch to discuss your creation.
+    </p>
+
+    <form id="customForm" class="form-card">
+        <div class="form-grid">
+            <label>Your Name
+                <input name="name" type="text" required placeholder="Full name">
+            </label>
+
+            <label>Phone Number
+                <input name="phone" type="tel" required placeholder="Phone number">
+            </label>
+
+            <label>Material
+                <select name="material" required>
+                    <option value="">Select material</option>
+                    <option>Gold</option>
+                    <option>Silver</option>
+                    <option>Other</option>
+                </select>
+            </label>
+
+            <label>Quantity
+                <input name="quantity" type="number" min="1" value="1" required>
+            </label>
+        </div>
+
+        <label>Describe your design
+            <textarea name="description" required placeholder="Tell us what you have in mind..."></textarea>
+        </label>
+
+        <label>Special requirements
+            <textarea name="special_requirements" placeholder="Size, weight preferences or other details..."></textarea>
+        </label>
+
+        <label>Reference Image
+            <input type="file" name="reference" accept="image/*">
+        </label>
+
+        <button class="primary-btn" type="submit">Submit Custom Request</button>
+        <p id="customMessage" class="form-message"></p>
+    </form>
+</section>
+
+<section class="notice">
+    <span>✦</span>
+    <h2>Every piece deserves the right conversation.</h2>
+    <p>We do not display online prices. Contact us directly for current pricing, availability and personalised assistance.</p>
+</section>
+
+<section class="contact-section section" id="contact">
+    <div>
+        <span class="eyebrow">WE'D LOVE TO HEAR FROM YOU</span>
+        <h2>Let's find something beautiful.</h2>
+        <p>Have questions about a product or need assistance? Send us an enquiry.</p>
+
+        <div class="contact-details">
+            <p><strong>Visit Us</strong><br>
+            Opp. Police Station YGT,<br>
+            M.G. Road, Yaragatti - 591129</p>
+
+            <p><strong>Call Us</strong><br>
+            <a href="tel:+919448162376">+91 94481 62376</a></p>
+        </div>
+    </div>
+
+    <form id="contactForm" class="form-card">
+        <label>Your Name
+            <input name="name" required placeholder="Full name">
+        </label>
+
+        <label>Phone Number
+            <input name="phone" required type="tel" placeholder="Phone number">
+        </label>
+
+        <label>Email (optional)
+            <input name="email" type="email" placeholder="Email address">
+        </label>
+
+        <label>Your Message
+            <textarea name="message" required placeholder="How can we help?"></textarea>
+        </label>
+
+        <button class="primary-btn" type="submit">Send Enquiry</button>
+        <p id="contactMessage" class="form-message"></p>
+    </form>
+</section>
+
+</main>
+
+<footer>
+    <a href="#home" class="logo footer-logo">
+        <span class="logo-mark">NP</span>
+        <span><strong>NEW PRABHU</strong><small>GOLDSMITH</small></span>
+    </a>
+    <p>Timeless Elegance, Crafted with Trust.</p>
+    <small>© 2026 New Prabhu Goldsmith. All rights reserved.</small>
+</footer>
+
+<!-- ACCOUNT MODAL -->
+<div class="modal" id="accountModal">
+    <div class="modal-box">
+        <button class="close-btn" data-close="accountModal">×</button>
+        <span class="eyebrow">WELCOME</span>
+        <h2 id="authTitle">Your account.</h2>
+
+        <form id="authForm">
+            <div id="signupFields" class="hidden">
+                <label>Full Name<input name="full_name" type="text"></label>
+                <label>Phone Number<input name="phone" type="tel"></label>
+            </div>
+
+            <label>Email<input name="email" type="email" required></label>
+            <label>Password<input name="password" type="password" required minlength="6"></label>
+
+            <button class="primary-btn full-btn" id="authSubmit" type="submit">Sign In</button>
+            <p id="authMessage" class="form-message"></p>
+        </form>
+
+        <button class="switch-btn" id="switchAuth">Create an account</button>
+        <button class="switch-btn hidden" id="logoutBtn">Sign out</button>
+    </div>
+</div>
+
+<!-- ENQUIRY CART -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h2>Your Enquiry Bag</h2>
+        <button id="closeCart" class="close-btn">×</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+        <p>Your bag is empty.</p>
+    </div>
+
+    <div class="cart-footer">
+        <p>Prices will be shared after your enquiry.</p>
+        <button class="primary-btn full-btn" id="checkoutBtn">Submit Enquiry</button>
+    </div>
+</aside>
+
+<!-- ENQUIRY DETAILS -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-box">
+        <button class="close-btn" data-close="checkoutModal">×</button>
+        <span class="eyebrow">ALMOST THERE</span>
+        <h2>Complete your enquiry.</h2>
+
+        <form id="checkoutForm">
+            <label>Your Name<input name="name" required></label>
+            <label>Phone Number<input name="phone" type="tel" required></label>
+            <label>Email (optional)<input name="email" type="email"></label>
+            <label>Additional Message<textarea name="message"></textarea></label>
+            <button class="primary-btn full-btn" type="submit">Send Enquiry</button>
+            <p id="checkoutMessage" class="form-message"></p>
+        </form>
+    </div>
+</div>
+<!-- WHATSAPP FLOATING BUTTON -->
+<a
+    href="https://wa.me/919448162376?text=Hello%20New%20Prabhu%20Goldsmith!%20I%20would%20like%20to%20make%20an%20enquiry."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+>
+    <span class="whatsapp-label">Chat on WhatsApp</span>
+    <span class="whatsapp-icon">☏</span>
+</a>
+</body>
+</html>
