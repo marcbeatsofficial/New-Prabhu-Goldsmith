@@ -31,8 +31,8 @@ This project was developed as part of the academic mini-project curriculum of th
 
 ## Developed By
 
-- **Shreya Devendrappa Kammar** – 1CR24CS172
 - **Achinthya S Kammar** – 1CR24CS011
+- **Shreya Devendrappa Kammar** – 1CR24CS172
 
 **Project Client:** New Prabhu Goldsmith
 
